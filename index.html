@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilda Motors | Car Hire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🚘 Hilda Motors</div>
+        <div style="color: #6b7280; font-weight: 600;">Call Hilda Motors 📞</div>
+    </header>
+
+    <section class="hero-section" id="previewPage">
+        <div class="hero-top">
+            <div>
+                <div class="hero-title">Car Rental – Search, Compare & Save</div>
+                <p class="hero-subtitle">Free cancellations on most bookings · 60,000+ locations · Customer support in 30+ languages.</p>
+                <div class="hero-actions">
+                    <button class="primary-btn" onclick="openLoginModal()">Login</button>
+                    <button class="secondary-btn" onclick="document.getElementById('serviceCard').scrollIntoView({behavior:'smooth'})">View services</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">✓</div>
+                    <div>
+                        <strong>Flexible rentals</strong>
+                        <p>Cancel or change most bookings for free up to 48 hours before pick-up.</p>
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">💰</div>
+                    <div>
+                        <strong>No hidden fees</strong>
+                        <p>Know exactly what you’re paying in shillings before you book.</p>
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">⭐</div>
+                    <div>
+                        <strong>5 million+ reviews</strong>
+                        <p>By real, verified customers from around the world.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="serviceCard" class="service-card">
+        <h2 class="section-title">Services Offered</h2>
+        <div class="service-grid">
+            <div class="service-item">
+                <div class="service-item-icon">🚗</div>
+                <div class="service-item-text">
+                    <strong>Wide fleet choice</strong>
+                    <p>From family sedans to premium luxury cars, all with verified availability.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-item-icon">🌍</div>
+                <div class="service-item-text">
+                    <strong>Worldwide pickup</strong>
+                    <p>Choose locations near airports, city centers, or major resorts.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-item-icon">🛡️</div>
+                <div class="service-item-text">
+                    <strong>Trusted protection</strong>
+                    <p>Transparent rental terms and roadside assistance available on request.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-item-icon">💳</div>
+                <div class="service-item-text">
+                    <strong>Easy payment</strong>
+                    <p>Secure checkout with PayPal in Kenyan shillings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h2 style="margin-bottom: 10px; color: #111827;">Login to Hilda Motors</h2>
+            <p style="color: #4b5563; margin-bottom: 20px;">Enter your email and password to access the full fleet.</p>
+            <input type="email" id="loginEmail" placeholder="Email address" />
+            <input type="password" id="loginPassword" placeholder="Password" />
+            <button class="book-btn" style="margin-top: 20px;" onclick="submitLogin()">Submit</button>
+        </div>
+    </div>
+
+    <div id="fleetSection" style="display:none;">
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterCars('all')">All Cars</button>
+            <button class="filter-btn" onclick="filterCars('suv')">SUVs</button>
+            <button class="filter-btn" onclick="filterCars('electric')">Electric</button>
+            <button class="filter-btn" onclick="filterCars('luxury')">Luxury</button>
+        </div>
+
+    <div class="grid-container" id="carsGrid">
+        <div class="car-card" data-category="all" id="car-1" onclick="openBookingModal('Toyota Camry', 7000, 'car-1')">
+            <div class="car-img"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=80" alt="Toyota Camry" /></div>
+            <div class="car-info">
+                <div class="car-title">Toyota Camry</div>
+                <div class="car-badges">
+                    <span class="badge">Automatic</span>
+                    <span class="badge">Sedan</span>
+                </div>
+                <div class="car-footer">
+                    <div class="price">KSh 7,000<span>/day</span></div>
+                    <div class="status available" id="status-car-1">Available</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="car-card" data-category="suv" id="car-2" onclick="openBookingModal('Honda CR-V', 8500, 'car-2')">
+            <div class="car-img"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1000&q=80" alt="Honda CR-V" /></div>
+            <div class="car-info">
+                <div class="car-title">Honda CR-V</div>
+                <div class="car-badges">
+                    <span class="badge">AWD</span>
+                    <span class="badge">SUV</span>
+                </div>
+                <div class="car-footer">
+                    <div class="price">KSh 8,500<span>/day</span></div>
+                    <div class="status available" id="status-car-2">Available</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="car-card" data-category="electric" id="car-3" onclick="openBookingModal('Tesla Model 3', 9000, 'car-3')">
+            <div class="car-img"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Tesla Model 3" /></div>
+            <div class="car-info">
+                <div class="car-title">Tesla Model 3</div>
+                <div class="car-badges">
+                    <span class="badge">Electric</span>
+                    <span class="badge">Autopilot</span>
+                </div>
+                <div class="car-footer">
+                    <div class="price">KSh 9,000<span>/day</span></div>
+                    <div class="status available" id="status-car-3">Available</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="car-card" data-category="luxury" id="car-4" onclick="openBookingModal('Mercedes-Benz C-Class', 12000, 'car-4')">
+            <div class="car-img"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Mercedes-Benz C-Class" /></div>
+            <div class="car-info">
+                <div class="car-title">Mercedes-Benz C-Class</div>
+                <div class="car-badges">
+                    <span class="badge">Luxury</span>
+                    <span class="badge">Premium</span>
+                </div>
+                <div class="car-footer">
+                    <div class="price">KSh 12,000<span>/day</span></div>
+                    <div class="status available" id="status-car-4">Available</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalCarName" style="margin-bottom: 10px;">Car Details</h2>
+            <p id="modalCarPrice" style="color: #9ca3af; margin-bottom: 20px;"></p>
+            
+            <div id="modalMainContent">
+                <p style="font-size: 14px; color: #9ca3af; margin-bottom: 15px;">Select rental duration:</p>
+                <div style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <button class="filter-btn" onclick="changeDays(-1)">-</button>
+                    <span id="rentalDays" style="font-size: 20px; font-weight: bold;">1</span> <span style="color:#9ca3af">Days</span>
+                    <button class="filter-btn" onclick="changeDays(1)">+</button>
+                </div>
+                <h3 style="margin-bottom: 20px;">Total Bill: <span id="totalBill" style="color: #10b981;">KSh 0</span></h3>
+                <div id="paypalButtonsContainer"></div>
+            </div>
+
+            <div class="spinner" id="modalSpinner"></div>
+            <p id="spinnerText" style="display:none; color: #10b981; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <script>
+        let currentCarPrice = 0;
+        let days = 1;
+        let currentCarId = '';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('previewPage').style.display = 'flex';
+        });
+
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function submitLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            if (!email || !password) {
+                alert('Please enter both email and password to continue.');
+                return;
+            }
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('previewPage').style.display = 'none';
+            document.getElementById('fleetSection').style.display = 'block';
+        }
+        function filterCars(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.car-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+        function changeDays(amount) {
+            days += amount;
+            if (days < 1) days = 1;
+            document.getElementById('rentalDays').innerText = days;
+            document.getElementById('totalBill').innerText = `KSh ${days * currentCarPrice}`;
+            if (window.paypal) {
+                renderPayPalButtons(days * currentCarPrice);
+            }
+        }
+
+        function openBookingModal(name, price, id) {
+            currentCarPrice = price;
+            currentCarId = id;
+            days = 1;
+            document.getElementById('modalCarName').innerText = name;
+            document.getElementById('modalCarPrice').innerText = `KSh ${price} / day standard rate`;
+            document.getElementById('rentalDays').innerText = days;
+            document.getElementById('totalBill').innerText = `KSh ${price}`;
+            document.getElementById('modalMainContent').style.display = 'block';
+            document.getElementById('modalSpinner').style.display = 'none';
+            document.getElementById('spinnerText').style.display = 'none';
+            document.getElementById('paypalButtonsContainer').innerHTML = '';
+            document.getElementById('bookingModal').style.display = 'flex';
+            if (window.paypal) {
+                renderPayPalButtons(price);
+            }
+        }
+
+        function confirmBooking() {
+        }
+
+        function renderPayPalButtons(amount) {
+            const container = document.getElementById('paypalButtonsContainer');
+            container.innerHTML = '';
+            if (!window.paypal) {
+                container.innerHTML = '<p style="color:#111827;">PayPal is loading, please wait...</p>';
+                setTimeout(() => renderPayPalButtons(amount), 300);
+                return;
+            }
+            window.paypal.Buttons({
+                style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
+                createOrder: function(data, actions) {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: {
+                                value: amount.toString(),
+                                currency_code: 'KES'
+                            },
+                            description: document.getElementById('modalCarName').innerText + ' rental'
+                        }]
+                    });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        document.getElementById('spinnerText').style.display = 'block';
+                        document.getElementById('spinnerText').innerHTML = "🎉 Payment successful!<br><span style='font-size:12px; font-weight:normal; color:#9ca3af;'>Transaction ID: " + details.id + "</span>";
+                        const statusBadge = document.getElementById('status-' + currentCarId);
+                        statusBadge.innerText = 'Rented';
+                        statusBadge.className = 'status rented';
+                    });
+                }
+            }).render('#paypalButtonsContainer');
+        }
+    </script>
+    <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=KES"></script>
+</body>
+</html>
